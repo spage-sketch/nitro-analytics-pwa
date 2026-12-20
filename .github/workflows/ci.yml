@@ -36,7 +36,8 @@ jobs:
       - name: Assemble site artifact
         run: |
           mkdir _site
-          cp index.html app.js styles.css manifest.json sw.js nitro-icon.svg _site/
+          cp index.html sw.js manifest.json nitro-icon.svg styles.css horizon.svg app.js analytics.js storage.js anilist.js recommendations.js dashboard.js _site/
+          cp -r vendor _site/
           touch _site/.nojekyll
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4

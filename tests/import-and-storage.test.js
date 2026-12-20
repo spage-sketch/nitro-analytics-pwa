@@ -19,7 +19,7 @@ const api = loadImportHelpers();
 
 test('MAL CSV rows normalize ids, scores, statuses, tags and dates', () => {
   const row = api.normalizeRow({series_animedb_id:'123', series_title:'  Sample Anime ', my_score:'9', my_status:'plan_to_watch', my_watched_episodes:'12', series_episodes:'24', my_tags:' mecha, favorite ', series_start:'2021-04-01', my_finish_date:'2022-03-03'});
-  assert.deepEqual(JSON.parse(JSON.stringify(row)), {title:'Sample Anime', mal_id:123, score:9, status:'Plan to Watch', watched:12, totalEp:24, malType:'', malStartDate:'2021-04-01', malEndDate:'', releaseYear:2021, tags:['mecha','favorite'], year:2022});
+  assert.deepEqual(JSON.parse(JSON.stringify(row)), {title:'Sample Anime', mal_id:123, score:9, status:'Plan to Watch', watched:12, totalEp:24, malType:'', malStartDate:'2021-04-01', malEndDate:'', releaseYear:2021, tags:['mecha','favorite'], finishYear:2022, year:2022});
 });
 
 test('invalid ids and out-of-range scores are safely normalized', () => {
@@ -52,7 +52,7 @@ test('CSV and JSON import controls and IndexedDB persistence path are wired', ()
   assert.match(source, /Papa\.parse\(text,/);
   assert.match(source, /validateBackupPayload\(JSON\.parse\(text\)\)/);
   assert.match(source, /await saveAnalysis\(enriched\)/);
-  assert.match(source, /indexedDB\.open\(STORAGE_DB_NAME, STORAGE_DB_VERSION\)/);
+  assert.match(fs.readFileSync(path.join(root, 'storage.js'), 'utf8'), /indexedDB\.open\(STORAGE_DB_NAME, STORAGE_DB_VERSION\)/);
 });
 
 test('offline service worker precaches app assets and serves cached shell on navigation failure', () => {

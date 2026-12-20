@@ -8,7 +8,7 @@ const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
 test('JSON restore UI validates MAL backup data', () => {
   assert.match(html, /accept="\.xml,\.csv,\.xml\.gz,\.json"/);
-  assert.match(html, /OBNOVI JSON/);
+  assert.match(html, /Obnovi JSON/i);
   assert.match(app, /validateBackupPayload\(JSON\.parse\(text\)\)/);
   assert.match(app, /valjanih MAL ID-jeva/);
 });

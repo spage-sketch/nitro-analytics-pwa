@@ -1,162 +1,231 @@
 <!doctype html>
 <html lang="hr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#00ff88">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMDUwNTA1Ii8+CiAgICA8cGF0aCBkPSJNMjU2IDEwMCBMNDAwIDQxMiBIMTEyIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwZmY4OCIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWx0ZXI9InVybCgjbml0cm8tZ2xvdykiLz4KICAgIDxkZWZzPgogICAgICAgIDxmaWx0ZXIgaWQ9Im5pdHJvLWdsb3ciIHg9Ii01MCUiIHk9Ii01MCUiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCBpbiJTZXJpZkFsdHMiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgIDAgMCAwIDAgLjA3IDAgMCAwIDAgLjI4NTAgMCAwIDAgMSAwIiByZXN1bHQ9Im1hbmctZmxvcmEtdmVyZCIvPgogICAgICAgICAgICA8ZmVPZmZzZXQgZHk9IjAiIGluPSJtYW5nLWZsb3JhLXZlcmQiIHJlc3VsdD0idG9kby0yMS05MCIvPgogICAgICAgICAgICA8ZmVGdXp6eUNhbGN1bGF0ZSBpbiJ0b2RvLTIxLTkwIiByZXN1bHQ9InR1cm5lZCIgcmFkaXVzPSIxMCIvPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCBpbiJ0dXJuZWQiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIxIDAgMCAwIDAgIDAgMSAwIDAgMCAgMCAwIDEgMCAwICAwIDAgMCAxIDAiIHJlc3VsdD0ibml0cm8tbGFiZWwiLz4KICAgICAgICAgICAgPGZlQmx1ciBpbiJuaXRyby1sYWJlbCIgc3RkRGV2aWF0aW9uPSIxMiIvPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCBpbiJibHVyIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMSAwIDAgMCAwICAwIDIgMCAwIDAgIDAgMiAxIDAgMCAgMCAwIDAgMjAgLTEwIi8+CiAgICAgICAgICAgIDxmZU1lcmdlPgogICAgICAgICAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJmaWx0ZXIgb3JpZ2luYWwiLz4KICAgICAgICAgICAgICAgIDxmZU1lcmdlTm9kZSBpbiJtYW5nLWZsb3JhLXZlcmQiLz4KICAgICAgICAgICAgPC9mZU1lcmdlPgogICAgICAgIDwvZmlsdGVyPgogICAgPC9kZWZzPgo8L3N2Zz4=">
-<link rel="manifest" href="./manifest.json">
-<title>NITRO ANALYTICS V10 PWA</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" crossorigin="anonymous"></script>
-
-<link rel="stylesheet" href="./styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="./nitro-icon.svg">
+  <link rel="apple-touch-icon" href="./nitro-icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Nitro Anime Analytics</title>
 </head>
 <body>
-<div id="status-indicator" style="position:fixed;top:10px;right:10px;font-size:0.8rem;padding:4px 8px;border-radius:6px;font-weight:700;z-index:100"></div>
-
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 5l1.5 1.5m11.2 11.1 1.5 1.5M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7L12 18l-6.2 3.4 1.4-7-5.2-5 7-.9Z"/></symbol>
+  <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m9 12 2 2 4-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></symbol>
+  <symbol id="i-average" viewBox="0 0 24 24"><path d="M4 20v-6m6 6V7m6 13V9m5 11V3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v2q0 5 4 5m10-7h4v2q0 5-4 5M12 15v5m-4 1h8"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+</svg>
 <div class="container">
-  <div class="header">
-    <div class="title">
-      <span>NITRO ANALYTICS V10 PWA</span>
-      <small>Analizator MAL liste — XML, CSV ili .xml.gz</small>
+  <header class="masthead">
+    <div class="brand"><img src="./nitro-icon.svg" alt="" width="34" height="34"><h1>NITRO <span>Anime Analytics</span></h1></div>
+    <div class="head-tools">
+      <span id="status-indicator">Na mreži</span>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Promijeni temu"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
-    <div style="display:flex;gap:10px;align-items:center">
-      <button id="themeToggle" class="themeBtn" title="Toggle theme">💡 Theme</button>
-      <a id="downloadZipBtn" class="themeBtn" style="display:none">📦 Download Snapshot</a>
+  </header>
+  <noscript>Uključi JavaScript za analizu MAL liste.</noscript>
+  <main>
+    <section id="landing" aria-labelledby="welcome">
+      <div class="scene">
+        <div class="intro">
+          <span class="eyebrow">MYANIMELIST &nbsp; / &nbsp; ANILIST</span>
+          <h2 id="welcome">Tvoja anime lista<br><em>u brojkama.</em></h2>
+          <p>Otkrij obrasce gledanja, usporedi ocjene i upoznaj svoj profil gledatelja.</p>
+        </div>
+      </div>
+      <div id="offline-data-prompt" hidden>
+        <button id="loadLastAnalysisBtn" class="resume" type="button"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg> <span>Nastavi posljednju analizu <small id="resumeCount"></small></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <button id="drop-zone" type="button">
+        <span class="upload-mark"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+        <span class="upload-copy"><strong>Učitaj MAL listu</strong><small>Povuci datoteku ovdje ili je odaberi s uređaja.</small></span>
+        <span class="call-to-action">Odaberi datoteku <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </button>
+      <div class="formats"><span>XML</span><span>CSV</span><span>XML.GZ</span><span>JSON kopija</span><small>do 25 MB</small></div>
+    </section>
+    <input id="fileInput" type="file" accept=".xml,.csv,.xml.gz,.json" hidden>
+    <div id="tools" hidden>
+      <div class="toolbar">
+        <nav aria-label="Prikazi analize">
+          <button data-view="overview" type="button" aria-controls="overview" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Pregled</button>
+          <button data-view="library" type="button" aria-controls="library" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Moja lista</button>
+          <button data-view="profile" type="button" aria-controls="profile" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Profil</button>
+        </nav>
+        <div class="actions">
+          <button id="aniToggle" class="btn" aria-expanded="false" aria-controls="aniPanel">AniList <span id="aniCount"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button id="exportToggle" class="btn secondary" aria-expanded="false" aria-controls="exportPanel"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Izvoz i uvoz</button>
+          <button id="resetBtn" class="btn quiet"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>Nova analiza</button>
+        </div>
+      </div>
+      <div id="exportPanel" class="tray" hidden>
+        <div class="actions">
+          <button id="exportBtn" class="btn">Izvezi JSON</button>
+          <button id="restoreBtn" class="btn secondary">Obnovi JSON</button>
+          <button id="infoBtn" class="btn secondary">Infografika</button>
+        </div>
+        <label class="privacy"><input type="checkbox" id="includeTitles" autocomplete="off">Uključi nazive do pet najbolje ocijenjenih animea u infografiku</label>
+        <small>JSON čuva cijelu listu i podatke AniLista. Infografika prikazuje trenutačni odabir i zadano skriva naslove.</small>
+      </div>
+      <div id="aniPanel" class="tray" hidden>
+        <h2>AniList</h2><p id="aniSummary"></p>
+        <div class="actions">
+          <button id="shadowBtn" class="btn">Shadow Fetch</button>
+          <button id="rescanMissingBtn" class="btn secondary">Ponovi nepronađene</button>
+          <button id="matchMissingBtn" class="btn secondary">Ručno poveži</button>
+        </div>
+        <small>Shadow Fetch dohvaća podatke za cijelu listu i preporuke za trenutačni odabir. Ručno povezivanje pretražuje nepronađene naslove.</small>
+        <section id="matchReviewPanel" hidden>
+          <h3>Provjera podudaranja</h3><p id="matchReviewProgress"></p><div id="matchReviewContent"></div>
+        </section>
+      </div>
+      <div id="offline-warning" hidden>Izvan mreže si. Spremljeni podaci i uvoz dostupni su i dalje.</div>
+      <div class="progress-row">
+        <div id="progressWrap" role="progressbar" aria-label="AniList napredak" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="bar"></div></div>
+        <button id="pauseBtn" class="btn secondary" hidden>Pauziraj</button>
+      </div>
+      <div id="saveWarning" class="error" role="alert" hidden>Analiza nije spremljena na uređaj. Izvezi JSON prije zatvaranja.</div>
     </div>
-  </div>
-
-  <div id="drop-zone"><h2>UČITAJ MAL LISTU</h2><p>XML, CSV, .xml.gz ili JSON sigurnosna kopija — klikni ili povuci datoteku</p><input id="fileInput" type="file" accept=".xml,.csv,.xml.gz,.json" style="display:none"></div>
-
-  <div id="offline-data-prompt" class="card" style="text-align:center;margin-top:18px;padding:30px;display:none;">
-      <h2 style="font-size:1.5rem;color:var(--red);margin-bottom:10px;">🔌 OFFLINE MODE</h2>
-      <p style="color:var(--muted);margin-bottom:15px;">Mreža nije dostupna. Učitaj posljednju analizu za offline pregled.</p>
-      <button id="loadLastAnalysisBtn" class="btn">UČITAJ POSLJEDNJU ANALIZU</button>
-  </div>
-
-  <div id="dashboard" class="hidden">
-    <div id="offline-warning" class="card" style="background:var(--red);border-color:var(--red);color:#fff;margin-top:18px;padding:12px;display:none;text-align:center;font-weight:700">
-        ⚠️ OFFLINE: Shadow Fetch (AniList) je preskočen.
-    </div>
-
-    <div id="personality-box" class="card" style="margin-top:18px;text-align:center">
-      <div id="personality-title" style="font-size:1.25rem;font-weight:800">Analiza u tijeku...</div>
-      <div id="personality-desc" style="color:var(--muted);margin-top:6px">Učitavam tvoj anime arhetip</div>
-      <div id="personality-comment" style="margin-top:12px;color:var(--accent);font-weight:700">"..."</div>
-    </div>
-
-    <section id="filterPanel" class="card filter-panel">
-      <div class="card-header">ISTRAŽI SVOJU LISTU</div>
-      <div class="filter-grid">
+    <div id="statusMsg" role="status" aria-live="polite" hidden></div>
+    <div id="cacheWarning" class="error" role="alert" hidden>Offline predmemorija nije dostupna. Otvori aplikaciju na lokalnom poslužitelju ili preko HTTPS-a.</div>
+    <div id="dashboard" hidden>
+      <div id="filterBar" class="split">
+        <span id="scope" aria-live="polite"></span>
+        <div class="actions">
+          <button id="quickClear" class="btn quiet" hidden>Očisti filtre</button>
+          <button class="btn secondary" id="toggleFilters" aria-controls="filterPanel" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>Filtri</button>
+        </div>
+      </div>
+      <div id="filterPanel" class="surface" hidden>
         <label>Pretraži naslov<input id="filterSearch" type="search" placeholder="Npr. Frieren"></label>
         <label>Status<select id="filterStatus"><option value="">Svi statusi</option></select></label>
         <label>Godina na listi<select id="filterYear"><option value="">Sve godine</option></select></label>
         <label>Godina izlaska<select id="filterReleaseYear"><option value="">Sve godine izlaska</option></select></label>
-        <label>Žanr<select id="filterGenre"><option value="">Svi žanrovi</option></select></label>
+        <label>Žanr ili MAL oznaka<select id="filterGenre"><option value="">Svi žanrovi i oznake</option></select></label>
         <label>AniList oznaka<select id="filterAniListTag"><option value="">Sve AniList oznake</option></select></label>
-        <label>Minimalna ocjena<select id="filterScore"><option value="0">Sve ocjene</option><option value="1">1+</option><option value="5">5+</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option><option value="10">10</option></select></label>
-        <button id="clearFiltersBtn" class="btn secondary" type="button">OČISTI FILTERE</button>
-      </div>
-      <p id="filterSummary" class="filter-summary">Učitaj listu da počneš filtrirati.</p>
-      <div class="table-scroll"><table class="anime-table"><thead><tr><th>Naslov</th><th>Status</th><th>Godina na listi</th><th>Izlazak</th><th>Format</th><th>AniList status</th><th>AniList oznake</th><th>Ocjena</th><th>Epizode</th><th>Žanrovi</th></tr></thead><tbody id="animeRows"></tbody></table></div>
-    </section>    <div class="grid-kpi">
-      <div class="card"><div class="big-num" id="completed">0</div><div class="label">Završeno</div></div>
-      <div class="card"><div class="big-num" id="mean">0.00</div><div class="label">Prosjek</div></div>
-      <div class="card"><div class="big-num" id="eps">0</div><div class="label">Epizoda</div></div>
-      <div class="card"><div class="big-num" id="days">0</div><div class="label">Dana gledanja</div></div>
-      <div class="card"><div class="big-num" id="tens" style="color:var(--gold)">0</div><div class="label">10/10</div></div>
-    </div>
-
-    <div class="grid-full">
-      <div class="card">
-        <div class="card-header">STATUS DISTRIBUCIJA</div>
-        <canvas id="statusChart"></canvas>
+        <label>Minimalna ocjena<select id="filterScore"><option value="0">Sve ocjene</option>
+          <option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option><option value="10">10</option></select></label>
+        <button id="clearFiltersBtn" class="btn secondary">Očisti filtre</button>
       </div>
 
-      <div class="card">
-        <div class="card-header">MOJA OCJENA vs ANILIST PROSJEK (najveći jaz)</div>
-        <canvas id="vsChart"></canvas>
-        <p class="chart-explainer">AniList prosjek (0–100) preračunat je na skalu 0–10. Graf prikazuje do 15 najvećih razlika; tvoja ocjena iznad AniListove znači da si anime ocijenio više. Potrebno je najmanje 5 usporedivih naslova.</p>
-        <div id="vsError" class="no-data">Pokreni Shadow Fetch za usporedbu</div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">ZAVRŠENO PO GODINAMA</div>
-        <canvas id="timelineChart"></canvas>
-      </div>
-    </div>
-
-    <div class="grid-full" style="margin-top:18px">
-      <div class="card">
-        <div class="card-header">DUBINSKA ANALIZA</div>
-        <div class="insight-grid">
-          <div class="insight-item"><strong>Tvoj Arhetip</strong><div id="insight-archetype" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Profil ocjenjivanja</strong><div id="insight-rating-profile" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Odnos prema AniList prosjeku</strong><div id="insight-consensus" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Žanrovi koje najviše cijeniš</strong><div id="insight-genre-taste" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Završavanje po formatu</strong><div id="insight-format" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Najviše ocijenjeno razdoblje</strong><div id="insight-era" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Najduži Maraton</strong><div id="insight-marathon" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Najkontroverznija 10/10</strong><div id="insight-controversial" style="margin-top:6px;color:var(--muted)">-</div></div>
-          <div class="insight-item"><strong>Najniže ocijenjeni naslov</strong><div id="insight-gap" style="margin-top:6px;color:var(--muted)">-</div></div>
+      <section id="overview" aria-label="Pregled">
+        <div class="stats">
+          <div class="surface stat"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Završeno</span><strong id="completed"></strong><small id="completedNote"></small></div>
+          <div class="surface stat"><span><svg class="icon" aria-hidden="true"><use href="#i-average"/></svg>Prosjek</span><strong id="mean"></strong><small id="meanNote"></small></div>
+          <div class="surface stat"><span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Epizode</span><strong id="eps"></strong><small id="epsNote"></small></div>
+          <div class="surface stat"><span><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>Vrijeme gledanja</span><strong id="days"></strong><small id="daysNote"></small></div>
+          <div class="surface stat"><span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Desetke</span><strong id="tens"></strong><small id="tensNote"></small></div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">TOP 10 ŽANROVA</div>
-        <canvas id="genreChart"></canvas>
-        <div id="genrePlaceholder" class="no-data">Pokreni Shadow Fetch za žanrove</div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">PREPORUKE PO ŽANROVIMA</div>
-        <div id="recsContent" class="no-data">Pokreni Shadow Fetch za preporuke</div>
-      </div>
-    </div> <!-- Kraj grid-full za Dubinsku, Žanrove, Preporuke -->
-
-    <!-- Novi, široki pravokutnik za ACHIEVEMNTE -->
-    <div id="achievement-full-width-card" class="card" style="margin-top:18px;">
-        <div class="card-header">ACHIEVEMENTI</div>
-        <div id="achievementsContent" style="text-align:left;">Pokreni Shadow Fetch za badgeove</div>
-    </div>
-    
-    <div style="margin-top:18px" class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div class="controls-row">
-          <button id="shadowBtn" class="btn">SHADOW FETCH (AniList)</button>
-          <button id="rescanMissingBtn" class="btn secondary" type="button">PONOVI NEPRONAĐENE</button>
-          <button id="matchMissingBtn" class="btn secondary" type="button">RUČNO POVEŽI NEPRONAĐENE</button>
-          <button id="exportBtn" class="btn secondary">EXPORT JSON</button>
-          <button id="restoreBtn" class="btn secondary">OBNOVI JSON</button>
-          <button id="infoBtn" class="btn secondary">INFOGRAFIKA</button>
-          <button id="resetBtn" class="btn secondary">NOVA ANALIZA</button>
+        <div class="charts">
+          <section class="surface chart">
+            <h2>Status gledanja</h2><small id="statusChartNote">Odaberi dio grafikona za filtriranje.</small>
+            <div class="canvas-box"><canvas id="statusChart" role="img" aria-label="Status gledanja"></canvas></div>
+            <p class="placeholder" id="statusChartEmpty" hidden></p>
+          </section>
+          <section class="surface chart">
+            <h2>Završeno po godinama</h2><small id="timelineChartNote"></small>
+            <div class="canvas-box"><canvas id="timelineChart" role="img" aria-label="Završeno po godinama"></canvas></div>
+            <p class="placeholder" id="timelineChartEmpty" hidden></p>
+          </section>
+          <section class="surface chart">
+            <h2>Top 10 žanrova</h2><small id="genreChartNote">Odaberi žanr za filtriranje.</small>
+            <div class="canvas-box"><canvas id="genreChart" role="img" aria-label="Top 10 žanrova"></canvas></div>
+            <p class="placeholder" id="genreChartEmpty" hidden></p>
+          </section>
+          <section class="surface chart">
+            <h2>Moja ocjena i AniList</h2><small id="vsChartNote">Do 15 najvećih razlika. AniList prosjek (0–100) preračunat je na skalu 0–10.</small>
+            <div class="canvas-box"><canvas id="vsChart" role="img" aria-label="Moja ocjena i AniList"></canvas></div>
+            <p class="placeholder" id="vsChartEmpty" hidden></p>
+          </section>
         </div>
-        <div style="min-width:260px">
-          <div id="statusMsg" style="color:var(--muted)">Učitaj svoj MAL export da započneš.</div>
+        <section class="surface insights">
+          <h2>Dubinska analiza</h2>
+          <div class="insight-grid">
+            <div><h3>Profil ocjenjivanja</h3><p id="insight-rating-profile"></p></div>
+            <div><h3>Usporedba s AniListom</h3><p id="insight-consensus"></p></div>
+            <div><h3>Omiljeni žanrovi</h3><p id="insight-genre-taste"></p></div>
+            <div><h3>Završavanje po formatu</h3><p id="insight-format"></p></div>
+            <div><h3>Najbolje ocijenjeno razdoblje</h3><p id="insight-era"></p></div>
+            <div><h3>Najduži maraton</h3><p id="insight-marathon"></p></div>
+            <div><h3>Najkontroverznija desetka</h3><p id="insight-controversial"></p></div>
+            <div><h3>Najniže ocijenjeni naslov</h3><p id="insight-gap"></p></div>
+          </div>
+        </section>
+        <section class="surface recommendations">
+          <div class="split"><h2>Preporuke po žanrovima</h2><button class="btn secondary" id="recsBtn">Dohvati preporuke</button></div>
+          <div id="recsContent" aria-live="polite"></div>
+        </section>
+      </section>
+      <section id="library" class="surface" aria-label="Moja lista" hidden>
+        <div class="split">
+          <h2>Moja lista</h2>
+          <div class="actions">
+            <label>Poredak<select id="sortOrder">
+              <option value="original">Kao u datoteci</option>
+              <option value="title-asc">Naslov A–Ž</option><option value="title-desc">Naslov Ž–A</option>
+              <option value="score-desc">Najviše ocjene</option><option value="score-asc">Najniže ocjene</option>
+              <option value="watched-desc">Najviše pogledanih epizoda</option>
+              <option value="year-desc">Godina na listi ↓</option><option value="releaseYear-desc">Najnoviji naslovi</option>
+              <option value="releaseYear-asc">Najstariji naslovi</option>
+            </select></label>
+            <label>Po stranici<select id="pageSize"><option>25</option><option>50</option><option>100</option><option>150</option></select></label>
+          </div>
         </div>
-      </div>
-
-      <div style="margin-top:14px">
-        <div id="matchReviewPanel" class="card" style="margin-top:14px;display:none">
-        <div class="card-header">RUČNA PROVJERA ANILIST KANDIDATA</div>
-        <p id="matchReviewProgress" class="recommendation-note"></p>
-        <div id="matchReviewContent"></div>
-      </div>
-      <div id="progressWrap" class="progress" role="progressbar" aria-label="AniList napredak" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="visibility:hidden"><div id="bar" class="progress-bar"></div></div>
-      </div>
-
+        <div class="paging split"><span id="filterSummary" aria-live="polite"></span><div class="actions">
+          <button class="btn secondary" data-step="-1" aria-label="Prethodna stranica">←</button><span class="pageCounter"></span><button class="btn secondary" data-step="1" aria-label="Sljedeća stranica">→</button>
+        </div></div>
+        <div class="table-scroll">
+          <table><thead><tr><th scope="col">Naslov</th><th scope="col">Status</th><th scope="col">Na listi</th><th scope="col">Izlazak</th><th scope="col">Format</th><th scope="col">AniList</th><th scope="col">AniList oznake</th><th scope="col">Ocjena</th><th scope="col">Epizode</th><th scope="col">Žanrovi i oznake</th></tr></thead><tbody id="animeRows"></tbody></table>
+        </div>
+        <div class="paging actions">
+          <button class="btn secondary" data-step="-1">← Prethodna</button><span class="pageCounter"></span><button class="btn secondary" data-step="1">Sljedeća →</button>
+        </div>
+      </section>
+      <section id="profile" hidden aria-label="Profil">
+        <div class="scene">
+          <div class="intro">
+            <span class="eyebrow">TVOJ ARHETIP &nbsp; / &nbsp; CIJELA LISTA</span>
+            <h2 id="personality-title"></h2>
+            <p id="personality-desc"></p><p id="personality-comment"></p>
+          </div>
+        </div>
+        <section class="surface achievements">
+          <div class="split"><h2><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>Otključani bedževi</h2><span id="badgeCount"></span></div>
+          <div id="achievementsContent"></div>
+        </section>
+      </section>
     </div>
-  </div>
-
-  <div class="footer">MAL lista ostaje u pregledniku. Shadow Fetch AniListu šalje MAL ID-jeve, a ručno povezivanje naslove za prijedloge; preporuke šalju samo odabrane žanrove za dohvat javnih podataka.</div>
+  </main>
+  <footer>
+    <div><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p>Lista i ocjene ostaju u pregledniku. AniList prima ID-jeve pri dohvatu, naslove pri ručnom povezivanju i žanrove za preporuke.</p></div>
+    <span>NITRO &nbsp;·&nbsp; V11.0</span>
+  </footer>
 </div>
-
+<script src="./vendor/chart.umd.js"></script>
+<script src="./vendor/papaparse.min.js"></script>
+<script src="./analytics.js"></script>
+<script src="./storage.js"></script>
+<script src="./dashboard.js"></script>
 <script src="./app.js"></script>
+<script src="./recommendations.js"></script>
+<script src="./anilist.js"></script>
 </body>
 </html>
-

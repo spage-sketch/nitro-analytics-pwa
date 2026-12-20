@@ -1,43 +1,57 @@
-# Nitro Anime Analytics
+# Nitro Anime Analytics V11.0
 
-Lokalna PWA za analizu izvoza anime liste s MyAnimeList-a (MAL). Glavna verzija projekta nalazi se u mapi `nitro-analytics-pwa-main`.
+Lokalna PWA za analizu MyAnimeList izvoza. V11.0 uključuje popravke iz V10.1. Aplikacija radi kao statična stranica bez izgradnje i instalacije npm paketa.
 
 ## Pokretanje
 
-Objavi sadržaj mape `nitro-analytics-pwa-main` na statički hosting ili posluži projekt kroz lokalni HTTP poslužitelj. Service worker i PWA instalacija traže HTTPS ili localhost; otvaranje HTML-a izravno preko `file://` ne omogućuje offline PWA funkcije.
-
-Za lokalni pregled iz PowerShella, iz glavne mape projekta pokreni:
+U mapi s ovim README-om pokreni jednu od sljedećih naredbi, ovisno o tome koja ti je Python naredba dostupna.
 
 ```powershell
-py -m http.server 8000 --directory .\nitro-analytics-pwa-main
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
-Zatim otvori `http://localhost:8000/`.
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-## Uvoz i analiza
+Otvori [lokalnu aplikaciju](http://127.0.0.1:8000/). Ako pokrećeš poslužitelj iz nadređene mape, dodaj `--directory ".\nitro-analytics-pwa-main"`. Za instalaciju i offline rad koristi lokalni HTTP poslužitelj ili HTTPS. Pokretanje kroz `file://` ne podržava service worker.
 
-- Podržani su MAL XML, CSV te komprimirani XML s nastavkom `.xml.gz` ako ga preglednik podržava.
-- Analiza i AniList metapodaci spremaju se u IndexedDB preglednika; postojeća analiza iz `localStorage` automatski se prenosi pri prvom učitavanju. Tema ostaje u `localStorage`.
-- Izvezi JSON gumbom **EXPORT JSON**, a zatim ga vrati gumbom **OBNOVI JSON**; uvoz provjerava MAL ID-jeve i prijavljuje preskočene zapise.
-- **Shadow Fetch** AniListu šalje MAL ID-jeve; ručno povezivanje šalje naslove nepronađenih zapisa tek kad zatražiš pretragu. Kandidat se sprema nakon tvoje potvrde. Dohvaćaju se javni žanrovi, prosječna ocjena, oznake i podaci o formatu/sezoni.
-- Preporuke AniListu šalju samo odabrane žanrove iz ocijenjenih naslova; MAL ocjene i cijela lista ostaju u pregledniku.
-- Uvoz i spremljena analiza rade offline. AniList dohvat i preporuke zahtijevaju mrežu. Nakon prvog online učitavanja PWA predmemorira aplikaciju i dostupne biblioteke za offline pregled.
+Spremljena analiza pripada pregledniku, profilu i adresi. Ako si koristio [localhost](http://localhost:8000/), nastavi na istoj adresi. Za prijenos između adresa ili uređaja upotrijebi JSON.
 
-Filteri po naslovu, statusu, godini na listi, godini izlaska, žanru, AniList oznaci i minimalnoj ocjeni osvježavaju KPI-jeve, grafikone i uvide; klik na graf statusa ili žanra sužava prikaz. Tablica prikazuje najviše 150 filtriranih naslova i vodi na MAL stranicu naslova.
+## Uvoz i sigurnosne kopije
 
-## Datoteke
+- Klikni **Odaberi datoteku**, povuci datoteku ili pritisni `/` izvan polja za unos. Podržani su MAL XML, CSV, XML.GZ i Nitro JSON. Ograničenje je 25 MB, uključujući raspakirani XML. XML.GZ traži podršku za `DecompressionStream`.
+- **Nastavi posljednju analizu** vraća posljednje spremljene podatke s mrežom i bez nje. **Nova analiza** vraća se na početni zaslon. Sljedeći uspješan uvoz zamjenjuje posljednju spremljenu analizu, pa izvezi JSON ako želiš trajno sačuvati staru.
+- Pri novom MAL uvozu ocjene, statusi i napredak dolaze iz datoteke. Postojeće AniList poveznice i metapodaci prenose se po MAL ID-u. Pri obnovi iz JSON-a koristi se sadržaj kopije.
+- **Izvoz i uvoz → Izvezi JSON** sprema cijelu listu, čak i uz aktivne filtre. **Obnovi JSON** prihvaća niz zapisa iz V10 i starije izvoze s poljima `apiScore` ili `malScore`. Preskočeni nevaljani zapisi prijavljuju se u sučelju. Pri uvozu se ne mijenja izvorna datoteka.
+- **Infografika** izvozi samostalni HTML s pokazateljima za trenutačni odabir. Odaberi želiš li uvrstiti imena pet najbolje ocijenjenih naslova.
+- Aplikacija i dalje koristi postojeću IndexedDB bazu. Starija analiza iz localStoragea prenosi se pri učitavanju. Ako obje pohrane zakažu, ostaje upozorenje za izvoz. Tema je zasebna postavka u localStorageu.
 
-- `index.html` — HTML struktura aplikacije
-- `app.js` — logika i interakcije
-- `styles.css` — stilovi aplikacije
-- `manifest.json` — naziv, ikona i prečaci instalirane PWA
-- `sw.js` — offline predmemorija aplikacije i vanjskih biblioteka
-- `nitro-icon.svg` — ikona aplikacije
+## Pregled, Moja lista i Profil
 
-## Provjere
+**Pregled** i **Moja lista** dijele filtre naslova, statusa, godine na listi, godine izlaska, žanra ili MAL oznake, AniList oznake i minimalne ocjene. Klik na segment statusa ili žanra uključuje ili uklanja taj filtar. **Moja lista** nudi sortiranje, 25, 50, 100 ili 150 zapisa po stranici, poveznice na MAL i kompaktne kartice na telefonu.
 
-Pokreni provjere naredbom node --test tests/*.test.js. GitHub Actions ih pokreće na push i pull request.
+**Profil** računa arhetip i bedževe na cijeloj listi. Neocijenjeni naslovi ne utječu na prosjek, najnižu ocjenu ni bedževe za ocjenjivanje. Najduži maraton koristi pogledane epizode. Vrijeme gledanja koristi AniList trajanje, a gdje ono nedostaje prikazuje procjenu od 24 minute po epizodi. Za nove MAL izvoze graf završetaka računa datum završetka. Starije kopije s jednom godinom imaju oznaku da se koristi godina na listi.
+
+## AniList i privatnost
+
+**AniList → Shadow Fetch** šalje ID-jeve za dohvat metapodataka cijele liste. Pauza se primjenjuje nakon trenutačne skupine od najviše 20 naslova. Nastavak obrađuje preostale zapise. Pronađeni zapisi spremaju se između skupina. Nepronađeni se ponovno provjeravaju nakon 30 dana ili na zahtjev. **Ručno poveži** šalje naslove za pretraživanje tek kad to odabereš. Povezivanje traži potvrdu.
+
+Preporuke nakon uspješnog dohvata ili na zahtjev koriste žanrove iz odabira. Potrebna su najmanje tri naslova s ocjenom 7 ili višom i poznatim žanrovima. Izostavljaju se naslovi s cijele liste. Korisničke ocjene i datoteke ostaju u pregledniku.
+
+Nakon prvog uspješnog učitavanja i instalacije predmemorije lokalno rade uvoz, analiza i prikaz spremljene liste. Mreža je potrebna za AniList. Chart.js 4.4.1 i PapaParse 5.4.1 nalaze se u `vendor/` s pripadajućim licencama.
+
+## Razvoj i provjere
+
+- `app.js` povezuje uvoz, povrat, temu i izvoz.
+- `analytics.js` sadrži izračune, arhetipove, bedževe i sortiranje.
+- `dashboard.js` upravlja prikazima, filtrima, grafovima i uvidima.
+- `storage.js` upravlja pohranom i migracijom podataka.
+- `anilist.js` i `recommendations.js` sadrže dohvat, povezivanje i preporuke.
+- `sw.js` i `manifest.json` omogućuju offline rad i prečace.
+
+Iz korijena repozitorija pokreni `node --test tests/*.test.js` uz Node.js 24. Testovi obuhvaćaju i simulirane odgovore AniLista, migraciju, povrat kopija i offline otvaranje iz podmape.
 
 ## Objava
 
-GitHub Actions objavljuje statičke datoteke na GitHub Pages nakon uspješnih provjera na grani `main`. Za objavu u postavkama repozitorija **Settings → Pages → Build and deployment → Source** mora biti odabran **GitHub Actions**. Stranica je dostupna na <https://spage-sketch.github.io/nitro-analytics-pwa/>.
+GitHub Actions provjerava izmjene. Push na `main` ili ručno pokretanje postupka s te grane nakon uspješnih provjera objavljuje [GitHub Pages](https://spage-sketch.github.io/nitro-analytics-pwa/). Izvor objave u **Settings → Pages → Build and deployment → Source** treba biti **GitHub Actions**. Za nove datoteke ažuriraj popis i verziju predmemorije u `sw.js` te popis datoteka u `.github/workflows/ci.yml`.
