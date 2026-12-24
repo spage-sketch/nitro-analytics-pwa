@@ -17,9 +17,10 @@ test('CSV import checks MAL ID and title headers', () => {
   assert.match(app, /series_title', 'title/);
   assert.match(app, /preskočeno nevaljanih redaka/);
 });
-test('AniList rating scale and gap are explained', () => {
+test('AniList rating scale and grade comparison are explained', () => {
   assert.match(html, /AniList prosjek \(0–100\) preračunat je na skalu 0–10/);
-  assert.match(html, /najvećih razlika/);
+  assert.match(html, /id="comparisonOverview"/);
+  assert.match(html, /Za svaku tvoju ocjenu izdvojen je naslov s najvećim odstupanjem/);
 });
 test('PWA paths resolve within deployed repository subpath', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));

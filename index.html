@@ -150,12 +150,14 @@
             <div class="canvas-box"><canvas id="genreChart" role="img" aria-label="Top 10 žanrova"></canvas></div>
             <p class="placeholder" id="genreChartEmpty" hidden></p>
           </section>
-          <section class="surface chart">
-            <h2>Moja ocjena i AniList</h2><small id="vsChartNote">Do 15 najvećih razlika. AniList prosjek (0–100) preračunat je na skalu 0–10.</small>
-            <div class="canvas-box"><canvas id="vsChart" role="img" aria-label="Moja ocjena i AniList"></canvas></div>
-            <p class="placeholder" id="vsChartEmpty" hidden></p>
-          </section>
         </div>
+        <section class="surface comparison" aria-labelledby="comparisonTitle">
+          <div class="comparison-heading"><div><h2 id="comparisonTitle">Moja ocjena i AniList</h2><p id="comparisonNote">AniList prosjek (0–100) preračunat je na skalu 0–10. Prikaz prati odabrane filtre.</p></div><span class="comparison-count" id="comparisonCount"></span></div>
+          <div id="comparisonOverview" class="comparison-overview"></div>
+          <div class="comparison-detail-head"><div><h3>Gdje se najviše razlikujete</h3><p id="comparisonDetailNote">Za svaku tvoju ocjenu izdvojen je naslov s najvećim odstupanjem.</p></div><div id="comparisonFilters" class="comparison-filters" aria-label="Odaberi svoju ocjenu"></div></div>
+          <div id="comparisonTitles" class="comparison-titles"></div>
+          <p class="placeholder" id="comparisonEmpty" hidden></p>
+        </section>
         <section class="surface insights">
           <h2>Dubinska analiza</h2>
           <div class="insight-grid">
@@ -165,7 +167,7 @@
             <div><h3>Završavanje po formatu</h3><p id="insight-format"></p></div>
             <div><h3>Najbolje ocijenjeno razdoblje</h3><p id="insight-era"></p></div>
             <div><h3>Najduži maraton</h3><p id="insight-marathon"></p></div>
-            <div><h3>Najkontroverznija desetka</h3><p id="insight-controversial"></p></div>
+            <div><h3>Najveće odstupanje</h3><p id="insight-controversial"></p></div>
             <div><h3>Najniže ocijenjeni naslov</h3><p id="insight-gap"></p></div>
           </div>
         </section>

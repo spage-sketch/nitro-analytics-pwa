@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'nitro-pwa-';
-const CACHE_STATIC = CACHE_PREFIX + 'static-v11.0.2';
+const CACHE_STATIC = CACHE_PREFIX + 'static-v11.0.3';
 const APP_BASE = new URL('./', self.registration.scope);
 const APP_ROOT = new URL('./', APP_BASE);
 const SHELL_URL = new URL('index.html', APP_BASE);

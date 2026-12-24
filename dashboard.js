@@ -16,6 +16,62 @@ const visibleTags=row=>row.apiTags.filter(tag=>!tag.isMediaSpoiler && !tag.isGen
 let currentPage=1;
 let filterOpen=false;
 const charts=new Map();
+let comparisonScore=null;
+
+function renderComparison(visible){
+  const rows=visible.filter(a=>Number(a.score)>0 && Number(a.aniListAverageScore)>0);
+  const overview=el('comparisonOverview'),filters=el('comparisonFilters'),titles=el('comparisonTitles');
+  overview.replaceChildren();filters.replaceChildren();titles.replaceChildren();
+  el('comparisonCount').textContent=rows.length?titleCount(rows.length)+' za usporedbu':'';
+  el('comparisonEmpty').hidden=rows.length>0;
+  el('comparisonEmpty').textContent=visible.length?'Nema naslova s obje ocjene u odabiru.':'Nema rezultata za odabrane filtre.';
+  if(!rows.length)return;
+  const groups=[...new Set(rows.map(a=>Number(a.score)))].map(score=>{
+    const items=rows.filter(a=>Number(a.score)===score);
+    const mean=items.reduce((sum,a)=>sum+Number(a.aniListAverageScore),0)/items.length;
+    return {score,items,mean};
+  }).sort((a,b)=>b.items.length-a.items.length||b.score-a.score);
+  if(comparisonScore!==null&&!groups.some(g=>g.score===comparisonScore))comparisonScore=null;
+  el('comparisonDetailNote').textContent=comparisonScore===null?'Za svaku tvoju ocjenu izdvojen je naslov s najvećim odstupanjem.':'Najveće razlike za tvoju ocjenu '+comparisonScore+'.';
+  for(const group of groups){
+    const card=document.createElement('div');card.className='comparison-grade';
+    const head=document.createElement('div');head.className='comparison-grade-head';
+    const name=document.createElement('strong');name.textContent='Tvoja '+group.score;
+    const count=document.createElement('small');count.textContent=titleCount(group.items.length);
+    head.append(name,count);
+    const track=document.createElement('div');track.className='comparison-track';
+    track.setAttribute('aria-label','Tvoja ocjena '+group.score+', AniList prosjek '+decimal(group.mean,1));
+    const own=document.createElement('span');own.className='comparison-own';own.style.width=(group.score*10)+'%';
+    const anilist=document.createElement('span');anilist.className='comparison-anilist';anilist.style.left=(group.mean*10)+'%';
+    track.append(own,anilist);
+    const foot=document.createElement('div');foot.className='comparison-grade-foot';
+    const average=document.createElement('span');average.textContent='AniList '+decimal(group.mean,1);
+    const delta=document.createElement('b');delta.className=group.score>=group.mean?'comparison-positive':'comparison-negative';
+    delta.textContent=(group.score>=group.mean?'+':'−')+decimal(Math.abs(group.score-group.mean),1);
+    foot.append(average,delta);card.append(head,track,foot);overview.append(card);
+  }
+  const addButton=(label,value)=>{
+    const button=document.createElement('button');button.type='button';button.className='comparison-filter';
+    button.textContent=label;button.setAttribute('aria-pressed',String(comparisonScore===value));
+    button.onclick=()=>{comparisonScore=value;renderComparison(visible)};
+    filters.append(button);
+  };
+  addButton('Po ocjenama',null);
+  groups.forEach(g=>addButton(String(g.score),g.score));
+  const gap=a=>Number(a.score)-Number(a.aniListAverageScore);
+  const ranked=items=>[...items].sort((a,b)=>Math.abs(gap(b))-Math.abs(gap(a))||a.title.localeCompare(b.title,'hr'));
+  const selected=comparisonScore===null?groups.map(g=>ranked(g.items)[0]):ranked(groups.find(g=>g.score===comparisonScore).items).slice(0,8);
+  for(const a of selected){
+    const item=document.createElement('div');item.className='comparison-title';
+    const name=document.createElement('strong');name.textContent=a.title;
+    const values=document.createElement('div');values.className='comparison-values';
+    const own=document.createElement('span');own.textContent='Ti '+a.score;
+    const anilist=document.createElement('span');anilist.textContent='AniList '+decimal(Number(a.aniListAverageScore),1);
+    const difference=document.createElement('b');difference.className=gap(a)>=0?'comparison-positive':'comparison-negative';
+    difference.textContent=(gap(a)>=0?'+':'−')+decimal(Math.abs(gap(a)),1);
+    values.append(own,anilist,difference);item.append(name,values);titles.append(item);
+  }
+}
 
 function getFilteredAnime(){
   const [query,status,year,releaseYear,genre,tag,min]=filters.map(id=>el(id).value.trim());
@@ -173,6 +229,7 @@ function destroyCharts(){
 function renderCharts(visible=getFilteredAnime()){
   if (view!=='overview' || !enriched.length) return;
   destroyCharts();
+  renderComparison(visible);
   const css=getComputedStyle(document.body);
   const color=key=>css.getPropertyValue('--'+key).trim();
   const colors=['mint','blue','pink','gold','purple','orange'].map(color);
@@ -227,17 +284,6 @@ function renderCharts(visible=getFilteredAnime()){
     borderColor:colors[1],pointBackgroundColor:colors[1],backgroundColor:colors[1]+'1c',tension:.25,fill:true}]},
     options:{scales:{x:{ticks:{color:label},grid:{display:false}},y:axis},plugins:{legend:{display:false}}}},
     noData||(!years.size?'Nema poznatih godina završetka.':''),sorted.map(row=>row.join(' · ')).join(', '));
-  const comparable=visible.filter(a=>a.score>0 && a.aniListAverageScore>0);
-  const gap=a=>Math.abs(a.score-a.aniListAverageScore);
-  const topGaps=comparable.sort((a,b)=>gap(b)-gap(a)).slice(0,15);
-  const short=title=>title.length>24?title.slice(0,22)+'…':title;
-  draw('vsChart',{type:'bar',data:{labels:topGaps.map(a=>short(a.title)),datasets:[
-    {label:'Tvoja ocjena',data:topGaps.map(a=>a.score),backgroundColor:colors[0],borderRadius:3},
-    {label:'AniList',data:topGaps.map(a=>a.aniListAverageScore),backgroundColor:colors[2],borderRadius:3}]},
-    options:{scales:{x:{ticks:{color:label,maxRotation:42},grid:{display:false}},y:{...axis,max:10}},
-      plugins:{legend:{...legend,position:'top'},tooltip:{callbacks:{title:items=>topGaps[items[0].dataIndex].title}}}}},
-    noData||(comparable.length<5?'Za usporedbu treba 5 povezanih i ocijenjenih naslova. Trenutačno ih imaš '+comparable.length+'.':''),
-    topGaps.map(a=>a.title+' '+a.score+' i '+a.aniListAverageScore).join(', '));
 }
 
 function renderProfile(){
@@ -296,7 +342,7 @@ function renderInsights(visible,stats){
 
 
   el('insight-marathon').textContent=stats.longest ? stats.longest.title+' · '+stats.longest.watched+' ep.' : 'Nema pogledanih epizoda.';
-  const unusual=compared.filter(a=>a.score===10).sort((a,b)=>a.aniListAverageScore-b.aniListAverageScore)[0];
-  el('insight-controversial').textContent=unusual ? unusual.title+' · AniList '+decimal(unusual.aniListAverageScore,1) : 'Nema desetki za usporedbu.';
+  const unusual=[...compared].sort((a,b)=>Math.abs(b.score-b.aniListAverageScore)-Math.abs(a.score-a.aniListAverageScore))[0];
+  el('insight-controversial').textContent=unusual ? unusual.title+' · ti '+unusual.score+', AniList '+decimal(Number(unusual.aniListAverageScore),1) : 'Nema ocjena za usporedbu.';
   el('insight-gap').textContent=stats.lowest ? stats.lowest.title+' · '+stats.lowest.score+'/10' : 'Nema ocijenjenih naslova.';
 }
